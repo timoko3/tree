@@ -1,35 +1,37 @@
 #include "generalTree.h"
 #include "general/debug.h"
 #include "protectionTree.h"
+#include "tree.h"
 
 #include <stdio.h>
 #include <malloc.h>
 
 int main(void){
+
+    #ifdef DEBUG
+        printf("DEBUG MODE ON\n");
+    #else
+        printf("Release mode\n");
+    #endif
     tree_t tree;
 
-    $
-    tree.root = (treeNode_t*) calloc(1, sizeof(treeNode_t));
-    printf("Выделенная память: %d\n", malloc_usable_size(tree.root));
-    tree.root->left = (treeNode_t*) calloc(1, sizeof(treeNode_t));
-    printf("Выделенная память: %d\n", malloc_usable_size(tree.root->left));
-    tree.root->right = (treeNode_t*) calloc(1, sizeof(treeNode_t));
-    printf("Выделенная память: %d\n", malloc_usable_size(tree.root->right));
-    $
-    tree.root->data = 10;
-    tree.root->left->data = 7;
-    tree.root->right->data = 121;
-    tree.root->left->left = NULL;
-    tree.root->left->right = NULL;
-    tree.root->right->left = NULL;
-    tree.root->right->right = NULL;
+    treeCtor(&tree);
 
-    log(&tree, "before", "test", 12);
-    // treeGraphDump(&tree);
-    
-    $
-    free(tree.root->left);
-    free(tree.root->right);
-    free(tree.root);
-    $
+    treeSortInsert(&tree, 15);
+    printInOrder(tree.root);
+    printf("\n");
+    treeSortInsert(&tree, 17);
+    printInOrder(tree.root);
+    printf("\n");
+    treeSortInsert(&tree, 34);
+    printInOrder(tree.root);
+    printf("\n");
+    treeSortInsert(&tree, 52);
+    printInOrder(tree.root);
+    printf("\n");
+    treeSortInsert(&tree, 3);
+    printInOrder(tree.root);
+    printf("\n");    
+
+    treeDtor(&tree);
 }

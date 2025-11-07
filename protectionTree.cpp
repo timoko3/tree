@@ -20,13 +20,12 @@ const char* LEAF_BORDER_COLOR = "#035068ff";
 const char* FONT_COLOR        = "#001effff";
 
 const size_t START_SCALE_GRAPH_DUMP = 10;
-const size_t SCALE_INCREASE_COEF    = 2.5;
+const size_t SCALE_INCREASE_COEF    = 4;
 const size_t SCALE_MAX              = 85;
-const size_t SCALE_MIN              = 20;
+const size_t SCALE_MIN              = 10;
 
 static void initGraphNodes(const treeNode_t* node, FILE* graphFilePtr);
-static void printGraphNodeLeft(const treeNode_t* node, FILE* graphFilePtr);
-static void printGraphNodeRight(const treeNode_t* node, FILE* graphFilePtr);
+static void printGraphNode(const treeNode_t* node, FILE* graphFilePtr);
 
 // listClassicalStatus verifyList(listClassical_t* list, const char* function, const char* file, const int line){
 //     if(list == NULL){
@@ -97,9 +96,9 @@ void htmlLog(tree_t* tree, const char* callFileName, const char* callFuncName,
 
     fprintf(logFilePtr, "<div class=\"dump\">\n");
     fprintf(logFilePtr,
-        "<div class=\"header\">%s <span class=\"badge\">%s</span></div>"
+        "<div class=\"header\">%s(%lld) <span class=\"badge\">%s</span></div>"
         "<div class=\"meta\">File: <b>%s</b> | Function: <b>%s</b> | Line: <b>%d</b></div>\n",
-        actionName, callCase, callFileName, callFuncName, callLine);
+        actionName, parameter, callCase, callFileName, callFuncName, callLine);
 
     fprintf(logFilePtr, "<table><tbody>"
                         "<tr><th>Root</th><td>%p</td></tr>"
@@ -151,13 +150,11 @@ void treeGraphDump(tree_t* tree){
 
     initGraphNodes(tree->root, graphFilePtr);
 
-    printGraphNodeLeft(tree->root, graphFilePtr);
-    fprintf(graphFilePtr, "[color=\"%s\", arrowsize=1.5, penwidth=7, weight=1000];\n", TREE_BRANCH_COLOR);
-    printGraphNodeRight(tree->root, graphFilePtr);
+    printGraphNode(tree->root, graphFilePtr);
     fprintf(graphFilePtr, "[color=\"%s\", arrowsize=1.5, penwidth=7, weight=1000];\n", TREE_BRANCH_COLOR);
 
     fprintf(graphFilePtr, "root_label [shape=box, width = 2.4, height = 1.4, label=\"ROOT\", style=\"filled\", fillcolor=\"#BBDDEE\", color=\"%s\", penwidth = 6,  fontcolor=\"darkblue\", fontsize = 40];\n", TREE_BRANCH_COLOR);
-    fprintf(graphFilePtr, "root_label -> node%d [color=\"%s\"  , arrowsize=2.5, penwidth=3];\n", (treeVal_t)(uintptr_t) tree->root, TREE_BRANCH_COLOR);
+    fprintf(graphFilePtr, "root_label -> node%d [color=\"%s\"  , arrowsize=2.5, penwidth=3];\n", (treeVal_t)(uintptr_t) tree->root->left, TREE_BRANCH_COLOR);
 
     fprintf(graphFilePtr, "}\n");
 
@@ -190,26 +187,19 @@ static void initGraphNodes(const treeNode_t* node, FILE* graphFilePtr){
     }
 }
 
-static void printGraphNodeLeft(const treeNode_t* node, FILE* graphFilePtr){
+static void printGraphNode(const treeNode_t* node, FILE* graphFilePtr){
     assert(node);
     assert(graphFilePtr);
 
     fprintf(graphFilePtr, "node%d ", (treeVal_t)(uintptr_t) node); 
     if(node->left){
         fprintf(graphFilePtr, "->");
-        printGraphNodeLeft(node->left, graphFilePtr);
+        printGraphNode(node->left, graphFilePtr);
     }
 
-}
-
-static void printGraphNodeRight(const treeNode_t* node, FILE* graphFilePtr){
-    assert(node);
-    assert(graphFilePtr);
-
-    fprintf(graphFilePtr, "node%d ", (treeVal_t)(uintptr_t) node); 
     if(node->right){
         fprintf(graphFilePtr, "->");
-        printGraphNodeRight(node->right, graphFilePtr);
+        printGraphNode(node->right, graphFilePtr);
     }
 
 }

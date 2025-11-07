@@ -14,10 +14,15 @@ void lprintf(const char* text, ...){
     };    
 
     FILE* logFilePtr = myOpenFile(&logFile);
-    if(!logFilePtr) return;
+    if (!logFilePtr) {
+        perror("myOpenFile");
+        return;
+    }
 
     va_list args;
     va_start(args, text);
     vfprintf(logFilePtr, text, args);
     va_end(args);
+
+    fclose(logFilePtr);
 }

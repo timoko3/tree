@@ -3,9 +3,15 @@
 
 #include "generalTree.h"
 
-// listStatus listCtor(list_t* list);
-// listStatus listDtor(list_t* list);
+typedef treeNode_t* curAnchorNode;
 
-void printNode(const treeNode_t* node);
+curAnchorNode treeCtor(tree_t* tree);
+curAnchorNode treeDtor(tree_t* tree);
+
+curAnchorNode treeSortInsert(tree_t* tree, treeVal_t insertVal);
+
+void printPreOrder(const treeNode_t* node);
+void printInOrder(const treeNode_t* node);
+void printPostOrder(const treeNode_t* node);
 
 #endif /* TREE_H */

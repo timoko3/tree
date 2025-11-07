@@ -59,9 +59,9 @@ size_t getFileSize(const char* fileName){
 
 FILE* myOpenFile(fileDescription* file){
     assert(file);
-    $
+    
     FILE* filePtr = fopen(file->name, file->openMode);
-    $
+
     if(!filePtr){
         fprintf(stderr, ALERT_FILE_OPEN_FAILURE, file->name);
         perror(FUNCTION_FAILURE_ALERT);
