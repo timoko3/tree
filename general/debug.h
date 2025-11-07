@@ -1,5 +1,7 @@
 #include <stdio.h>
 
+static const char* LOG_FILE_NAME            = "logList.html";
+
 void lprintf(const char* text, ...);
 
 #ifdef DEBUG

@@ -5,8 +5,6 @@
 #include <assert.h>
 #include <stdarg.h>
 
-static const char* LOG_FILE_NAME            = "logList.html";
-
 void lprintf(const char* text, ...){
     assert(text);
 

@@ -24,7 +24,9 @@ int main(void){
     tree.root->right->left = NULL;
     tree.root->right->right = NULL;
 
-    treeGraphDump(&tree);
+    log(&tree, "before", "test", 12);
+    // treeGraphDump(&tree);
+    
     $
     free(tree.root->left);
     free(tree.root->right);
