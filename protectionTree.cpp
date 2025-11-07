@@ -14,7 +14,10 @@ const size_t CONVERSION_COMMAND_SIZE = 61;
 
 static size_t logCount = 0;
 
-const char* TREE_COLOR  = "#224e27ff";
+const char* TREE_COLOR        = "#785946ff";
+const char* LEAF_COLOR        = "#70c07cff";
+const char* LEAF_BORDER_COLOR = "#035068ff";
+const char* FONT_COLOR        = "#001effff";
 
 static void initGraphNodes(const treeNode_t* node, FILE* graphFilePtr);
 static void printGraphNodeLeft(const treeNode_t* node, FILE* graphFilePtr);
@@ -40,14 +43,14 @@ void treeGraphDump(tree_t* tree){
     fprintf(graphFilePtr, "nodesep = 1;\n");
     fprintf(graphFilePtr, "ranksep = 1\n");
 
-    fprintf(graphFilePtr, "\tnode [shape=record, style=\"filled\", fillcolor=\"#FFA089\", fontcolor=\"black\", color=\"#007CAD\", penwidth=2.5, fontname=\"Tahoma\", fontsize=25];\n\n");
+    fprintf(graphFilePtr, "\tnode [shape=Mrecord, style=\"filled\", fillcolor=\"%s\", fontcolor=\"%s\", color=\"%s\", penwidth=4, fontname=\"Menlo\", fontsize=30];\n\n", LEAF_COLOR, FONT_COLOR, LEAF_BORDER_COLOR);
 
     initGraphNodes(tree->root, graphFilePtr);
 
     printGraphNodeLeft(tree->root, graphFilePtr);
-    fprintf(graphFilePtr, "[color=\"%s\", arrowsize=1.5, penwidth=5, weight=1000];\n", TREE_COLOR);
+    fprintf(graphFilePtr, "[color=\"%s\", arrowsize=1.5, penwidth=7, weight=1000];\n", TREE_COLOR);
     printGraphNodeRight(tree->root, graphFilePtr);
-    fprintf(graphFilePtr, "[color=\"%s\", arrowsize=1.5, penwidth=5, weight=1000];\n", TREE_COLOR);
+    fprintf(graphFilePtr, "[color=\"%s\", arrowsize=1.5, penwidth=7, weight=1000];\n", TREE_COLOR);
 
     fprintf(graphFilePtr, "}\n");
 
