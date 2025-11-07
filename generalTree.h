@@ -1,6 +1,7 @@
 #ifndef GENERAL_TREE_H
 #define GENERAL_TREE_H
 
+#include <stddef.h>
 #include <limits.h>
 
 typedef int treeVal_t;
@@ -13,8 +14,9 @@ struct treeNode_t{
     treeNode_t* left;
 };
 
-// struct tree{
-//     treeNode_t*   elem;
-// };
+struct tree_t{
+    treeNode_t*   root;
+    size_t        size;
+};
 
 #endif /* GENERAL_TREE_H */ 
