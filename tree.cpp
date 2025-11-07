@@ -47,7 +47,7 @@ curAnchorNode treeSortInsert(tree_t* tree, treeVal_t insertVal){
 
     LPRINTF("insertionAddr: %p", insertionAddr);
 
-    // (tree->size)++;
+    (tree->size)++;
 
     log(tree, "after", "insert", insertVal);
 
